@@ -1,0 +1,831 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrismPDF — Your study files, sorted.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime': '#A3E635',
+        'on-lime': '#0B0D1F',
+        'coral': '#FF4D6D',
+        'on-coral': '#0B0D1F',
+        'cyan': '#22D3EE',
+        'on-cyan': '#0B0D1F',
+        'amber': '#FBBF24',
+        'on-amber': '#0B0D1F',
+        'violet': '#A78BFA',
+        'on-violet': '#0B0D1F',
+        'light-primary': '#4D7C0F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#1A2E05',
+        'light-secondary': '#BE123C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE4E6',
+        'light-on-secondary-container': '#4C0519',
+        'light-tertiary': '#0E7490',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CFFAFE',
+        'light-on-tertiary-container': '#164E63',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0B0D1F',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-surface-container-highest': '#94A3B8',
+        'light-on-surface': '#0B0D1F',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0B0D1F',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#A3E635',
+        'light-shadow': '#0B0D1F',
+        'light-scrim': '#0B0D1F',
+        'dark-primary': '#A3E635',
+        'dark-on-primary': '#0B0D1F',
+        'dark-primary-container': '#1E2452',
+        'dark-on-primary-container': '#E2E8F0',
+        'dark-secondary': '#FF4D6D',
+        'dark-on-secondary': '#0B0D1F',
+        'dark-secondary-container': '#3B122B',
+        'dark-on-secondary-container': '#FFD6DE',
+        'dark-tertiary': '#22D3EE',
+        'dark-on-tertiary': '#0B0D1F',
+        'dark-tertiary-container': '#0F2F42',
+        'dark-on-tertiary-container': '#CFFAFE',
+        'dark-error': '#FB7185',
+        'dark-on-error': '#0B0D1F',
+        'dark-error-container': '#4C0519',
+        'dark-on-error-container': '#FFE4E6',
+        'dark-background': '#0B0D1F',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0B0D1F',
+        'dark-surface-dim': '#070814',
+        'dark-surface-bright': '#1E2452',
+        'dark-surface-container-lowest': '#070814',
+        'dark-surface-container-low': '#11142D',
+        'dark-surface-container': '#15193B',
+        'dark-surface-container-high': '#1D224D',
+        'dark-surface-container-highest': '#262D63',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#262D63',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0B0D1F',
+        'dark-inverse-primary': '#365314',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '18px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['60px', { lineHeight: '64px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .bg-comic-dots {
+      background-image: radial-gradient(rgba(11, 13, 31, 0.08) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    @keyframes cartoonBounce {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      45% { transform: translateY(-10px) scaleY(1.04); }
+      55% { transform: translateY(-10px) scaleY(1.02); }
+      90% { transform: translateY(2px) scaleY(0.96); }
+    }
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes floatStickerReverse {
+      0%, 100% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(7px) rotate(-2deg); }
+    }
+    @keyframes starWiggle {
+      0%, 100% { transform: rotate(-6deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.12); }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .anim-cartoon-bounce { animation: cartoonBounce 2.6s ease-in-out infinite; }
+    .anim-float-sticker { animation: floatSticker 4.2s ease-in-out infinite; }
+    .anim-float-sticker-rev { animation: floatStickerReverse 4.8s ease-in-out infinite; }
+    .anim-star-wiggle { animation: starWiggle 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .anim-marquee { animation: marqueeScroll 20s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-cartoon-bounce, .anim-float-sticker, .anim-float-sticker-rev, .anim-star-wiggle, .anim-marquee { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface bg-comic-dots overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b-2 border-light-on-surface">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <a href="#top" class="flex items-center gap-3 group">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" class="group-hover:-rotate-6 transition-transform duration-state-change">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#A3E635" stroke="#0B0D1F" stroke-width="2.5"></rect>
+            <path d="M12 10C12 8.89543 12.8954 8 14 8H23L28 13V29C28 30.1046 27.1046 31 26 31H14C12.8954 31 12 30.1046 12 29V10Z" fill="#FFFFFF" stroke="#0B0D1F" stroke-width="2"></path>
+            <path d="M23 8L28 13H24C23.4477 13 23 12.5523 23 12V8Z" fill="#FF4D6D" stroke="#0B0D1F" stroke-width="1.5"></path>
+            <circle cx="17.5" cy="19" r="1.5" fill="#0B0D1F"></circle>
+            <circle cx="22.5" cy="19" r="1.5" fill="#0B0D1F"></circle>
+            <path d="M17.5 23C18.5 24.5 21.5 24.5 22.5 23" stroke="#0B0D1F" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">PrismPDF</span>
+        </a>
+
+        <nav aria-label="Primary" class="flex items-center gap-8">
+          <a href="#tools" class="font-label text-label-lg text-light-on-surface hover:text-light-secondary transition-colors duration-state-change" data-design-text-token="label-lg">All Tools</a>
+          <button type="button" onclick="openMyFilesModal()" class="inline-flex items-center gap-2 font-label text-label-lg text-light-on-surface hover:text-light-tertiary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">My Files</span>
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-coral text-on-coral border-2 border-light-on-surface" data-design-text-token="mono-sm">3</span>
+          </button>
+          <button type="button" onclick="document.getElementById(&#39;file-input&#39;).click()" class="inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-lime text-on-lime border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none font-label text-label-lg transition-transform duration-state-change">
+            <span data-design-text-token="label-lg">Get Started</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Cartoon Hero Section -->
+      <section class="max-w-7xl mx-auto px-8 pt-14 pb-16">
+        <div class="grid grid-cols-12 gap-10 items-center">
+
+          <!-- Left Column: Bouncy Headline & Demo Hooks -->
+          <div class="col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-4 py-1.5 rounded-full bg-amber text-on-amber border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F]">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cartoon-fast PDF magic!</span>
+            </div>
+
+            <h1 class="font-display text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Your study files,
+              <span class="inline-block px-3.5 py-0.5 rounded-lg bg-lime text-on-lime border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] -rotate-1">sorted</span>
+              <span class="text-light-secondary">in seconds!</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Merge lecture decks, doodle on readings, shrink giant scans, and convert Word or slides—with bouncy cartoon speed and zero watermarks.
+            </p>
+
+            <!-- Interactive Quick-Try Hook Pills -->
+            <div class="flex flex-col gap-2.5 pt-1">
+              <span class="font-mono text-mono-sm text-light-on-surface font-semibold" data-design-text-token="mono-sm">CLICK TO TEST A DEMO FILE →</span>
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="runLiveDemo(&#39;Bio_Lecture_Slides.pptx&#39;, &#39;Slides → PDF&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[3px_3px_0_#FBBF24] hover:bg-amber hover:text-on-amber active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-state-change font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">co_present</span>
+                  <span data-design-text-token="label-md">Bio_Lecture_Slides.pptx</span>
+                </button>
+                <button type="button" onclick="runLiveDemo(&#39;Scanned_Notes.jpg&#39;, &#39;Image → PDF&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[3px_3px_0_#FF4D6D] hover:bg-coral hover:text-on-coral active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-state-change font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">image</span>
+                  <span data-design-text-token="label-md">Scanned_Notes.jpg</span>
+                </button>
+                <button type="button" onclick="runLiveDemo(&#39;Lab_Report_Final.docx&#39;, &#39;Word → PDF&#39;)" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[3px_3px_0_#22D3EE] hover:bg-cyan hover:text-on-cyan active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all duration-state-change font-label text-label-md">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">article</span>
+                  <span data-design-text-token="label-md">Lab_Report_Final.docx</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Cartoon Mascot Dropzone + Bouncy Comic Stickers -->
+          <div class="col-span-6 relative">
+
+            <!-- Floating Comic Sticker 1 -->
+            <div class="anim-float-sticker inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime text-on-lime border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] font-label text-label-md mb-3 ml-4">
+              <span class="font-mono text-mono-sm font-bold" data-design-text-token="mono-sm">POW!</span>
+              <span data-design-text-token="label-md">Compressed -78% in 0.4s</span>
+            </div>
+
+            <div class="relative rounded-xl bg-light-surface-container-lowest border-2 border-light-on-surface p-6 shadow-[8px_8px_0_#0B0D1F]">
+              <!-- Animated Cartoon Starburst -->
+              <svg aria-hidden="true" class="anim-star-wiggle absolute -top-5 -right-5 w-12 h-12 text-amber z-20" viewBox="0 0 48 48" fill="currentColor">
+                <path d="M24 2L29.5 16.5L45 18L33 28L37 44L24 35L11 44L15 28L3 18L18.5 16.5L24 2Z" stroke="#0B0D1F" stroke-width="2.5" stroke-linejoin="round"></path>
+              </svg>
+
+              <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="rounded-lg border-2 border-dashed border-light-on-surface bg-light-surface-container-low px-6 py-8 flex flex-col items-center text-center gap-4 transition-colors duration-state-change">
+                <!-- Bouncing Cartoon Paper Pal Mascot -->
+                <div class="flex items-center gap-3">
+                  <svg class="anim-cartoon-bounce" width="82" height="86" viewBox="0 0 82 86" fill="none" aria-hidden="true">
+                    <!-- Body -->
+                    <path d="M16 14C16 9.58172 19.5817 6 24 6H48L62 20V68C62 72.4183 58.4183 76 54 76H24C19.5817 76 16 72.4183 16 68V14Z" fill="#FFFFFF" stroke="#0B0D1F" stroke-width="3"></path>
+                    <!-- Folded Corner -->
+                    <path d="M48 6L62 20H52C49.7909 20 48 18.2091 48 16V6Z" fill="#FF4D6D" stroke="#0B0D1F" stroke-width="2.5" stroke-linejoin="round"></path>
+                    <!-- Eyes -->
+                    <circle cx="32" cy="36" r="4" fill="#0B0D1F"></circle>
+                    <circle cx="33.5" cy="34.5" r="1.2" fill="#FFFFFF"></circle>
+                    <circle cx="46" cy="36" r="4" fill="#0B0D1F"></circle>
+                    <circle cx="47.5" cy="34.5" r="1.2" fill="#FFFFFF"></circle>
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="26" cy="43" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.5"></ellipse>
+                    <ellipse cx="52" cy="43" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.5"></ellipse>
+                    <!-- Big Happy Smile -->
+                    <path d="M32 45C34.5 50 43.5 50 46 45" stroke="#0B0D1F" stroke-width="2.8" stroke-linecap="round"></path>
+                    <!-- Little Legs -->
+                    <path d="M31 76V83M47 76V83" stroke="#0B0D1F" stroke-width="3" stroke-linecap="round"></path>
+                    <!-- Waving Arm -->
+                    <path d="M62 42C68 38 72 32 70 26" stroke="#0B0D1F" stroke-width="3" stroke-linecap="round"></path>
+                    <circle cx="70" cy="25" r="3.5" fill="#A3E635" stroke="#0B0D1F" stroke-width="2"></circle>
+                  </svg>
+                  <div class="px-3.5 py-2 rounded-lg bg-cyan text-on-cyan border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] font-headline text-label-lg -rotate-2">
+                    “Drop ’em here!”
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1">
+                  <p class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Drop your study files here</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">PDF, DOCX, PPTX, JPG, or PNG up to 100 MB</p>
+                </div>
+
+                <input id="file-input" type="file" multiple hidden onchange="handleFileSelect(event)">
+                <button type="button" onclick="document.getElementById(&#39;file-input&#39;).click()" class="inline-flex items-center justify-center gap-2 min-h-12 px-8 py-3 rounded-full bg-coral text-on-coral border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-state-change font-label text-label-lg">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">upload_file</span>
+                  <span data-design-text-token="label-lg">Choose files</span>
+                </button>
+
+                <!-- Animated Live Processing Bar -->
+                <div id="live-demo-box" hidden class="w-full mt-2 p-4 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[3px_3px_0_#A3E635] flex flex-col gap-2 text-left">
+                  <div class="flex items-center justify-between gap-2">
+                    <span id="demo-file" class="font-mono text-mono-sm text-light-on-surface truncate" data-design-text-token="mono-sm">Bio_Lecture_Slides.pptx</span>
+                    <span id="demo-stage" class="font-mono text-mono-sm text-light-tertiary font-semibold shrink-0" data-design-text-token="mono-sm">Converting...</span>
+                  </div>
+                  <div class="w-full h-3 rounded-full bg-light-surface-container border border-light-on-surface overflow-hidden">
+                    <div id="demo-bar" class="h-full bg-lime rounded-full transition-all duration-state-change" style="width: 15%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Privacy Message Near Upload -->
+              <div class="mt-4 flex items-center gap-2.5 px-2 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">lock</span>
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">
+                  Encrypted in transit and auto-deleted after 1 hour. Never shared or used for AI training.
+                </p>
+              </div>
+            </div>
+
+            <!-- Floating Comic Sticker 2 -->
+            <div class="flex justify-end mt-3 mr-4">
+              <div class="anim-float-sticker-rev inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan text-on-cyan border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] font-label text-label-md">
+                <span class="font-mono text-mono-sm font-bold" data-design-text-token="mono-sm">ZAP!</span>
+                <span data-design-text-token="label-md">12 slides merged → ExamPack.pdf</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Animated Comic Marquee Strip -->
+      <div class="bg-amber text-on-amber border-y-2 border-light-on-surface py-3 overflow-hidden">
+        <div class="flex whitespace-nowrap anim-marquee gap-10 font-headline text-title-lg">
+          <span>⚡ MERGE PDFS IN 0.4s</span>
+          <span>★</span>
+          <span>✏️ DOODLE &amp; HIGHLIGHT NOTES</span>
+          <span>★</span>
+          <span>📦 SHRINK 45MB → 3MB</span>
+          <span>★</span>
+          <span>📄 WORD &amp; SLIDES → PDF</span>
+          <span>★</span>
+          <span>🖼️ SNAP PHOTOS → PDF</span>
+          <span>★</span>
+          <span>⚡ MERGE PDFS IN 0.4s</span>
+          <span>★</span>
+          <span>✏️ DOODLE &amp; HIGHLIGHT NOTES</span>
+          <span>★</span>
+          <span>📦 SHRINK 45MB → 3MB</span>
+          <span>★</span>
+          <span>📄 WORD &amp; SLIDES → PDF</span>
+          <span>★</span>
+          <span>🖼️ SNAP PHOTOS → PDF</span>
+        </div>
+      </div>
+
+      <!-- Searchable, Colorful Cartoon 8-Tool Gallery -->
+      <section id="tools" class="max-w-7xl mx-auto px-8 py-16 flex flex-col gap-8">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">All PDF Tools</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Pick any cartoon tool card to jump right in.</p>
+          </div>
+
+          <div class="relative w-full max-w-sm">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="tool-search" type="search" oninput="filterTools()" placeholder="Search tools (merge, Word, compress)..." aria-label="Search PDF tools" class="w-full min-h-12 pl-11 pr-4 py-2.5 rounded-full bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-coral">
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-3" role="tablist" aria-label="Tool categories">
+          <button type="button" data-cat="all" onclick="setCategory(&#39;all&#39;, this)" class="cat-tab px-5 py-2 rounded-full bg-light-on-surface text-light-surface border-2 border-light-on-surface shadow-[3px_3px_0_#A3E635] font-label text-label-md transition-all duration-state-change">All Tools (8)</button>
+          <button type="button" data-cat="organize" onclick="setCategory(&#39;organize&#39;, this)" class="cat-tab px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] hover:bg-coral font-label text-label-md transition-all duration-state-change">Organize &amp; Edit</button>
+          <button type="button" data-cat="to-pdf" onclick="setCategory(&#39;to-pdf&#39;, this)" class="cat-tab px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] hover:bg-cyan font-label text-label-md transition-all duration-state-change">Convert to PDF</button>
+          <button type="button" data-cat="from-pdf" onclick="setCategory(&#39;from-pdf&#39;, this)" class="cat-tab px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] hover:bg-amber font-label text-label-md transition-all duration-state-change">Convert from PDF</button>
+        </div>
+
+        <!-- 8 Cartoon Tool Cards -->
+        <div class="grid grid-cols-4 gap-5 items-stretch">
+
+          <!-- 1. Merge PDFs -->
+          <button type="button" data-category="organize" data-keywords="merge combine pdfs" onclick="openToolModal(&#39;Merge PDFs&#39;, &#39;Combine lecture slides, readings, and notes into one PDF.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#FF4D6D] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-coral text-on-coral border-2 border-light-on-surface flex items-center justify-center group-hover:rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">call_merge</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">PDF + PDF</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Merge PDFs</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Combine lecture slides, readings, and notes into one file.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 2. Edit a PDF -->
+          <button type="button" data-category="organize" data-keywords="edit annotate highlight pdf" onclick="openToolModal(&#39;Edit a PDF&#39;, &#39;Highlight key lines, add margin notes, or reorder pages.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#A3E635] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-lime text-on-lime border-2 border-light-on-surface flex items-center justify-center group-hover:-rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_document</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">ANNOTATE</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Edit a PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Highlight key lines, add margin notes, or reorder pages.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 3. Compress a PDF -->
+          <button type="button" data-category="organize" data-keywords="compress shrink reduce pdf" onclick="openToolModal(&#39;Compress a PDF&#39;, &#39;Shrink large PDFs for fast portal uploads and email.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#22D3EE] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-cyan text-on-cyan border-2 border-light-on-surface flex items-center justify-center group-hover:rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">compress</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">-78% SIZE</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Compress a PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Shrink oversized PDFs for fast Canvas and email uploads.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-tertiary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 4. Word document to PDF -->
+          <button type="button" data-category="to-pdf" data-keywords="word docx to pdf" onclick="openToolModal(&#39;Word document to PDF&#39;, &#39;Turn .docx essays and lab reports into clean PDFs.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#FBBF24] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-amber text-on-amber border-2 border-light-on-surface flex items-center justify-center group-hover:-rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">article</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">.DOCX → .PDF</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Word document to PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Turn essays and lab reports into formatting-safe PDFs.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 5. Image to PDF -->
+          <button type="button" data-category="to-pdf" data-keywords="image jpg png to pdf" onclick="openToolModal(&#39;Image to PDF&#39;, &#39;Convert whiteboard photos and scans into a single PDF.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#A78BFA] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-violet text-on-violet border-2 border-light-on-surface flex items-center justify-center group-hover:rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add_photo_alternate</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">.JPG → .PDF</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Image to PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Bundle whiteboard photos and scans into a single PDF.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 6. Slides to PDF -->
+          <button type="button" data-category="to-pdf" data-keywords="slides pptx powerpoint to pdf" onclick="openToolModal(&#39;Slides to PDF&#39;, &#39;Export .pptx decks into crisp, printable study handouts.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#FF4D6D] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-coral text-on-coral border-2 border-light-on-surface flex items-center justify-center group-hover:-rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">co_present</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">.PPTX → .PDF</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Slides to PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Export presentation decks into crisp, printable handouts.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-secondary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 7. Word to PDF -->
+          <button type="button" data-category="to-pdf" data-keywords="word to pdf docx" onclick="openToolModal(&#39;Word to PDF&#39;, &#39;Turn Word documents into clean, ready-to-share PDFs.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#22D3EE] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-cyan text-on-cyan border-2 border-light-on-surface flex items-center justify-center group-hover:rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">description</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">.DOCX → .PDF</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Word to PDF</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Turn Word documents into clean, ready-to-share PDFs.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-tertiary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+          <!-- 8. PDF to images -->
+          <button type="button" data-category="from-pdf" data-keywords="pdf to images png jpg" onclick="openToolModal(&#39;PDF to images&#39;, &#39;Save individual PDF pages as sharp PNG or JPG images.&#39;)" class="tool-card group text-left h-full flex flex-col justify-between gap-5 p-6 rounded-lg bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[5px_5px_0_#A3E635] hover:-translate-y-1.5 hover:shadow-[7px_7px_0_#0B0D1F] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all duration-card-lift">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <div class="w-12 h-12 rounded-md bg-lime text-on-lime border-2 border-light-on-surface flex items-center justify-center group-hover:-rotate-6 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+                </div>
+                <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-light-on-surface text-light-on-surface" data-design-text-token="mono-sm">.PDF → .PNG</span>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">PDF to images</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Save individual PDF pages as sharp PNG or JPG images.</p>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-md text-light-primary group-hover:translate-x-1 transition-transform duration-state-change" data-design-text-token="label-md">
+              Launch tool <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </span>
+          </button>
+
+        </div>
+
+        <p id="no-tools-msg" hidden class="font-body text-body-md text-light-on-surface-variant text-center py-6">
+          No matching PDF tools found. Try “merge”, “compress”, or “Word”.
+        </p>
+      </section>
+
+      <!-- Popular for Students Section -->
+      <section class="bg-light-surface-container-low border-t-2 border-light-on-surface py-16">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-8">
+          <div class="flex flex-col gap-1.5">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Popular for students</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">One-click comic workflows built for notes, assignments, handouts, and presentations.</p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-5 items-stretch">
+            <div class="rounded-lg bg-lime text-on-lime border-2 border-light-on-surface shadow-[5px_5px_0_#0B0D1F] p-6 flex flex-col justify-between gap-5 hover:-translate-y-1 transition-transform duration-card-lift">
+              <div class="flex flex-col gap-2.5">
+                <span class="self-start font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-on-surface" data-design-text-token="mono-sm">Notes</span>
+                <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Bundle Lecture Notes</h3>
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">Merge weekly slides and handwritten scans into one searchable PDF.</p>
+              </div>
+              <button type="button" onclick="openToolModal(&#39;Merge PDFs&#39;, &#39;Bundle lecture notes into one PDF.&#39;)" class="self-start font-label text-label-md underline underline-offset-4" data-design-text-token="label-md">Try Merge PDFs →</button>
+            </div>
+
+            <div class="rounded-lg bg-coral text-on-coral border-2 border-light-on-surface shadow-[5px_5px_0_#0B0D1F] p-6 flex flex-col justify-between gap-5 hover:-translate-y-1 transition-transform duration-card-lift">
+              <div class="flex flex-col gap-2.5">
+                <span class="self-start font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-on-surface" data-design-text-token="mono-sm">Assignments</span>
+                <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Prep Essays Fast</h3>
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">Convert Word essays to PDF and shrink under 5 MB for portals.</p>
+              </div>
+              <button type="button" onclick="openToolModal(&#39;Word document to PDF&#39;, &#39;Convert Word essays to PDF.&#39;)" class="self-start font-label text-label-md underline underline-offset-4" data-design-text-token="label-md">Try Word to PDF →</button>
+            </div>
+
+            <div class="rounded-lg bg-cyan text-on-cyan border-2 border-light-on-surface shadow-[5px_5px_0_#0B0D1F] p-6 flex flex-col justify-between gap-5 hover:-translate-y-1 transition-transform duration-card-lift">
+              <div class="flex flex-col gap-2.5">
+                <span class="self-start font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-on-surface" data-design-text-token="mono-sm">Handouts</span>
+                <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Mark Up Readings</h3>
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">Highlight syllabus dates or convert locked handouts to Word.</p>
+              </div>
+              <button type="button" onclick="openToolModal(&#39;Edit a PDF&#39;, &#39;Highlight and annotate handouts.&#39;)" class="self-start font-label text-label-md underline underline-offset-4" data-design-text-token="label-md">Try Edit a PDF →</button>
+            </div>
+
+            <div class="rounded-lg bg-amber text-on-amber border-2 border-light-on-surface shadow-[5px_5px_0_#0B0D1F] p-6 flex flex-col justify-between gap-5 hover:-translate-y-1 transition-transform duration-card-lift">
+              <div class="flex flex-col gap-2.5">
+                <span class="self-start font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-on-surface" data-design-text-token="mono-sm">Presentations</span>
+                <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Share Crisp Slides</h3>
+                <p class="font-body text-body-sm" data-design-text-token="body-sm">Export PowerPoint decks to PDF so fonts never shift in class.</p>
+              </div>
+              <button type="button" onclick="openToolModal(&#39;Slides to PDF&#39;, &#39;Export presentation decks to PDF.&#39;)" class="self-start font-label text-label-md underline underline-offset-4" data-design-text-token="label-md">Try Slides to PDF →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About PrismPDF Section -->
+      <section id="about" class="bg-light-surface border-t-2 border-light-on-surface py-16">
+        <div class="max-w-7xl mx-auto px-8">
+          <div class="rounded-xl bg-light-surface-container-lowest border-2 border-light-on-surface shadow-[8px_8px_0_#0B0D1F] p-8 grid grid-cols-12 gap-8 items-center">
+            <div class="col-span-7 flex flex-col gap-4">
+              <span class="self-start font-mono text-mono-sm px-3 py-1 rounded-full bg-violet text-on-violet border-2 border-light-on-surface shadow-[2px_2px_0_#0B0D1F]" data-design-text-token="mono-sm">ABOUT PRISMPDF</span>
+              <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Built to make student file prep effortless.</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                PrismPDF started with a simple goal: give students a fast, cheerful place to merge lecture slides, edit readings, and convert essays without pop-up ads, paywalls, or messy watermarks.
+              </p>
+            </div>
+
+            <div class="col-span-5 flex flex-col gap-3.5">
+              <div class="p-4 rounded-lg bg-lime text-on-lime border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">school</span>
+                <div>
+                  <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Free for Everyday Study</h3>
+                  <p class="font-body text-body-sm" data-design-text-token="body-sm">No account walls or page limits on class files.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg bg-cyan text-on-cyan border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">lock</span>
+                <div>
+                  <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Private &amp; Auto-Deleted</h3>
+                  <p class="font-body text-body-sm" data-design-text-token="body-sm">Documents clear automatically 1 hour after processing.</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-lg bg-coral text-on-coral border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">verified</span>
+                <div>
+                  <h3 class="font-headline text-title-lg" data-design-text-token="title-lg">Zero Watermarks</h3>
+                  <p class="font-body text-body-sm" data-design-text-token="body-sm">Clean exports ready for Canvas, Blackboard, or print.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="border-t-2 border-light-on-surface bg-light-surface py-10">
+      <div class="max-w-7xl mx-auto px-8 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">PrismPDF</span>
+          </div>
+          <nav aria-label="Footer" class="flex items-center gap-6">
+            <a href="#tools" class="font-label text-label-md text-light-on-surface hover:text-light-secondary" data-design-text-token="label-md">Help</a>
+            <a href="#top" class="font-label text-label-md text-light-on-surface hover:text-light-tertiary" data-design-text-token="label-md">Privacy</a>
+            <a href="#top" class="font-label text-label-md text-light-on-surface hover:text-light-primary" data-design-text-token="label-md">Contact</a>
+          </nav>
+        </div>
+
+        <!-- Animated Cartoon Developer Credits -->
+        <div class="flex flex-wrap items-center justify-center gap-5 pt-2">
+          <div class="anim-float-sticker inline-flex items-center gap-3 px-5 py-3 rounded-lg bg-lime text-on-lime border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+            <p class="font-label text-label-md" data-design-text-token="label-md">
+              Frontend developed by <span class="font-headline text-title-lg" data-design-text-token="title-lg">Sanjay M</span>
+            </p>
+          </div>
+
+          <div class="anim-float-sticker-rev inline-flex items-center gap-3 px-5 py-3 rounded-lg bg-cyan text-on-cyan border-2 border-light-on-surface shadow-[4px_4px_0_#0B0D1F] hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dns</span>
+            <p class="font-label text-label-md" data-design-text-token="label-md">
+              Backend developed by <span class="font-headline text-title-lg" data-design-text-token="title-lg">Shafika Fathima S</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Tool / My Files Modal -->
+  <div id="tool-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-light-scrim/50">
+    <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg rounded-xl bg-light-surface border-2 border-light-on-surface shadow-[8px_8px_0_#0B0D1F] p-7 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Merge PDFs</h3>
+          <p id="modal-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm"></p>
+        </div>
+        <button type="button" onclick="closeModal()" aria-label="Close dialog" class="w-9 h-9 rounded-full bg-light-surface-container-low border-2 border-light-on-surface flex items-center justify-center text-light-on-surface hover:bg-coral hover:text-on-coral">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="modal-drop" class="rounded-lg border-2 border-dashed border-light-on-surface bg-light-surface-container-low p-6 flex flex-col items-center text-center gap-3">
+        <span class="material-symbols-outlined text-headline-lg text-light-tertiary" aria-hidden="true">cloud_upload</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Drop your document here or select from your device</p>
+        <button type="button" onclick="document.getElementById(&#39;file-input&#39;).click(); closeModal();" class="px-6 py-2.5 rounded-full bg-lime text-on-lime border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] font-label text-label-md">Choose files</button>
+      </div>
+
+      <div id="modal-recent" hidden class="flex flex-col gap-2.5">
+        <div class="p-3 rounded-md bg-light-surface-container-low border-2 border-light-on-surface flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Bio_Lecture_04.pdf</span>
+          <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">2.4 MB</span>
+        </div>
+        <div class="p-3 rounded-md bg-light-surface-container-low border-2 border-light-on-surface flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">History_Essay_Final.docx</span>
+          <span class="font-mono text-mono-sm text-light-tertiary" data-design-text-token="mono-sm">840 KB</span>
+        </div>
+        <div class="p-3 rounded-md bg-light-surface-container-low border-2 border-light-on-surface flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Chem_Lab_Slides.pptx</span>
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">6.1 MB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentCategory = 'all';
+    let demoTimer = null;
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-tab').forEach(function(el) {
+        el.className = 'cat-tab px-5 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border-2 border-light-on-surface shadow-[3px_3px_0_#0B0D1F] font-label text-label-md transition-all duration-state-change';
+      });
+      btn.className = 'cat-tab px-5 py-2 rounded-full bg-light-on-surface text-light-surface border-2 border-light-on-surface shadow-[3px_3px_0_#A3E635] font-label text-label-md transition-all duration-state-change';
+      filterTools();
+    }
+
+    function filterTools() {
+      const q = (document.getElementById('tool-search').value || '').toLowerCase().trim();
+      const cards = document.querySelectorAll('.tool-card');
+      let visible = 0;
+      cards.forEach(function(card) {
+        const catMatch = currentCategory === 'all' || card.dataset.category === currentCategory;
+        const text = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+        const qMatch = !q || text.indexOf(q) !== -1;
+        const show = catMatch && qMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      document.getElementById('no-tools-msg').hidden = visible > 0;
+    }
+
+    function runLiveDemo(fileName, modeLabel) {
+      const box = document.getElementById('live-demo-box');
+      const bar = document.getElementById('demo-bar');
+      const stage = document.getElementById('demo-stage');
+      document.getElementById('demo-file').textContent = fileName;
+      box.hidden = false;
+      bar.style.width = '20%';
+      stage.textContent = modeLabel + ' • 20%';
+      if (demoTimer) clearInterval(demoTimer);
+      let pct = 20;
+      demoTimer = setInterval(function() {
+        pct += 25;
+        if (pct >= 100) {
+          bar.style.width = '100%';
+          stage.textContent = 'Ready!';
+          clearInterval(demoTimer);
+        } else {
+          bar.style.width = pct + '%';
+          stage.textContent = modeLabel + ' • ' + pct + '%';
+        }
+      }, 280);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.add('bg-lime/20');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById('dropzone').classList.remove('bg-lime/20');
+    }
+
+    function handleDrop(e) {
+      e.preventDefault();
+      handleDragLeave(e);
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        runLiveDemo(e.dataTransfer.files[0].name, 'Processing');
+      }
+    }
+
+    function handleFileSelect(e) {
+      if (e.target.files && e.target.files.length) {
+        runLiveDemo(e.target.files[0].name, 'Processing');
+      }
+    }
+
+    function openToolModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-drop').hidden = false;
+      document.getElementById('modal-recent').hidden = true;
+      document.getElementById('tool-modal').hidden = false;
+    }
+
+    function openMyFilesModal() {
+      document.getElementById('modal-title').textContent = 'My Files';
+      document.getElementById('modal-desc').textContent = 'Recent study documents (auto-deleted after 1 hour).';
+      document.getElementById('modal-drop').hidden = true;
+      document.getElementById('modal-recent').hidden = false;
+      document.getElementById('tool-modal').hidden = false;
+    }
+
+    function closeModal() {
+      document.getElementById('tool-modal').hidden = true;
+    }
+  </script>
+
+
+</body></html>

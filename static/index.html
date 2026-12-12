@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrismPDF — Your study files, sorted.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link">
+          <svg class="brand-logo" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="#A3E635" stroke="#0B0D1F" stroke-width="2.5"></rect>
+            <path d="M12 10C12 8.89543 12.8954 8 14 8H23L28 13V29C28 30.1046 27.1046 31 26 31H14C12.8954 31 12 30.1046 12 29V10Z" fill="#FFFFFF" stroke="#0B0D1F" stroke-width="2"></path>
+            <path d="M23 8L28 13H24C23.4477 13 23 12.5523 23 12V8Z" fill="#FF4D6D" stroke="#0B0D1F" stroke-width="1.5"></path>
+            <circle cx="17.5" cy="19" r="1.5" fill="#0B0D1F"></circle>
+            <circle cx="22.5" cy="19" r="1.5" fill="#0B0D1F"></circle>
+            <path d="M17.5 23C18.5 24.5 21.5 24.5 22.5 23" stroke="#0B0D1F" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span class="brand-name">PrismPDF</span>
+        </a>
+
+        <nav aria-label="Primary" class="primary-nav">
+          <a href="#tools" class="nav-link">All tools</a>
+          <button type="button" id="nav-my-files" class="nav-link" aria-haspopup="dialog">
+            <span>My files</span>
+            <span id="my-files-count" class="files-badge">0</span>
+          </button>
+          <button type="button" id="nav-get-started" class="btn-comic btn-lime">
+            <span>Get started</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <!-- Left Column -->
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              </svg>
+              <span>Student PDF Studio</span>
+            </div>
+
+            <h1 class="hero-title">
+              Your study files, <span class="sorted-badge">sorted.</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Merge lecture decks, reorder or annotate readings, shrink oversized scans, and convert Word, slides, or images—built for coursework with zero watermarks.
+            </p>
+
+            <!-- Instant Study Samples -->
+            <div class="sample-strip">
+              <span class="sample-label">LOAD A REAL STUDY SAMPLE TO TEST →</span>
+              <div class="sample-pills">
+                <button type="button" class="sample-pill" data-sample="bio-pdf" data-accent="amber">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span>Bio_Lecture_04.pdf</span>
+                </button>
+                <button type="button" class="sample-pill" data-sample="chem-pdf" data-accent="coral">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                  </svg>
+                  <span>Chem_Lab_Packet.pdf</span>
+                </button>
+                <button type="button" class="sample-pill" data-sample="notes-img" data-accent="cyan">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <span>Scanned_Notes.png</span>
+                </button>
+                <button type="button" class="sample-pill" data-sample="essay-docx" data-accent="amber">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <line x1="8" y1="13" x2="16" y2="13"></line>
+                    <line x1="8" y1="17" x2="16" y2="17"></line>
+                  </svg>
+                  <span>Lab_Report_Final.docx</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="engine-status-banner" id="engine-status-banner" role="status" aria-live="polite">
+              <span class="status-dot" id="engine-status-dot"></span>
+              <span id="engine-status-text">Checking local document engine…</span>
+            </div>
+          </div>
+
+          <!-- Right Column: Upload Area + Privacy Note -->
+          <div class="hero-upload-col">
+            <div class="sticker-row-top">
+              <div class="comic-sticker bg-lime anim-float-sticker">
+                <span class="font-mono">LOCAL</span>
+                <span>Poppler + Ghostscript Ready</span>
+              </div>
+            </div>
+
+            <div class="upload-frame">
+              <svg aria-hidden="true" class="starburst anim-star-wiggle" viewBox="0 0 48 48" fill="#FBBF24">
+                <path d="M24 2L29.5 16.5L45 18L33 28L37 44L24 35L11 44L15 28L3 18L18.5 16.5L24 2Z" stroke="#0B0D1F" stroke-width="2.5" stroke-linejoin="round"></path>
+              </svg>
+
+              <div id="dropzone" class="dropzone" tabindex="0" aria-label="Study files upload dropzone">
+                <div class="mascot-row">
+                  <svg class="anim-cartoon-bounce" width="76" height="80" viewBox="0 0 82 86" fill="none" aria-hidden="true">
+                    <path d="M16 14C16 9.58172 19.5817 6 24 6H48L62 20V68C62 72.4183 58.4183 76 54 76H24C19.5817 76 16 72.4183 16 68V14Z" fill="#FFFFFF" stroke="#0B0D1F" stroke-width="3"></path>
+                    <path d="M48 6L62 20H52C49.7909 20 48 18.2091 48 16V6Z" fill="#FF4D6D" stroke="#0B0D1F" stroke-width="2.5" stroke-linejoin="round"></path>
+                    <circle cx="32" cy="36" r="4" fill="#0B0D1F"></circle>
+                    <circle cx="33.5" cy="34.5" r="1.2" fill="#FFFFFF"></circle>
+                    <circle cx="46" cy="36" r="4" fill="#0B0D1F"></circle>
+                    <circle cx="47.5" cy="34.5" r="1.2" fill="#FFFFFF"></circle>
+                    <ellipse cx="26" cy="43" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.5"></ellipse>
+                    <ellipse cx="52" cy="43" rx="3.5" ry="2" fill="#FF4D6D" opacity="0.5"></ellipse>
+                    <path d="M32 45C34.5 50 43.5 50 46 45" stroke="#0B0D1F" stroke-width="2.8" stroke-linecap="round"></path>
+                    <path d="M31 76V83M47 76V83" stroke="#0B0D1F" stroke-width="3" stroke-linecap="round"></path>
+                    <path d="M62 42C68 38 72 32 70 26" stroke="#0B0D1F" stroke-width="3" stroke-linecap="round"></path>
+                    <circle cx="70" cy="25" r="3.5" fill="#A3E635" stroke="#0B0D1F" stroke-width="2"></circle>
+                  </svg>
+                  <div class="speech-bubble">“Drop ’em here!”</div>
+                </div>
+
+                <div>
+                  <h2 class="dropzone-heading">Drop your study files here</h2>
+                  <p class="dropzone-sub">PDF, DOCX, PPTX, JPG, PNG, or WEBP up to 100 MB</p>
+                </div>
+
+                <input id="file-input" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx,.ppt,.pptx" hidden>
+                <button type="button" id="choose-files-btn" class="btn-comic btn-coral">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span>Choose files</span>
+                </button>
+
+                <!-- Upload Progress / Error Status -->
+                <div id="hero-upload-status" class="upload-status" hidden role="status" aria-live="polite">
+                  <div style="display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:600;">
+                    <span id="hero-status-label">Uploading…</span>
+                    <span id="hero-status-pct" class="font-mono">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="hero-progress-fill" class="progress-fill" style="width:0%"></div>
+                  </div>
+                </div>
+
+                <!-- Selected Files Queue -->
+                <div id="hero-queue" class="queue-panel" hidden>
+                  <div class="queue-header">
+                    <span class="queue-title" id="hero-queue-title">Selected files (0)</span>
+                    <button type="button" id="clear-queue-btn" class="btn-comic btn-sm" style="min-height:30px; padding:4px 10px;">Clear all</button>
+                  </div>
+                  <div id="hero-queue-list" class="queue-list"></div>
+                  <div id="hero-next-steps" class="next-steps-bar"></div>
+                </div>
+              </div>
+
+              <!-- Accurate Privacy Note beside upload area -->
+              <div class="privacy-note">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <p style="margin:0;" id="privacy-note-text">
+                  Files are processed in your local PrismPDF temporary workspace (or kept in browser memory when offline), auto-cleared after 1 hour, and never uploaded to third parties or used for AI training.
+                </p>
+              </div>
+            </div>
+
+            <div class="sticker-row-bottom">
+              <div class="comic-sticker bg-cyan anim-float-sticker-rev">
+                <span class="font-mono">ZERO</span>
+                <span>Watermarks or sign-up gates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kinetic Marquee Strip -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>MERGE LECTURE PDFS</span>
+          <span>★</span>
+          <span>REORDER &amp; HIGHLIGHT PAGES</span>
+          <span>★</span>
+          <span>SHRINK OVERSIZED SCANS</span>
+          <span>★</span>
+          <span>IMAGES → PDF</span>
+          <span>★</span>
+          <span>PDF → PNG / JPG</span>
+          <span>★</span>
+          <span>MERGE LECTURE PDFS</span>
+          <span>★</span>
+          <span>REORDER &amp; HIGHLIGHT PAGES</span>
+          <span>★</span>
+          <span>SHRINK OVERSIZED SCANS</span>
+          <span>★</span>
+          <span>IMAGES → PDF</span>
+          <span>★</span>
+          <span>PDF → PNG / JPG</span>
+        </div>
+      </div>
+
+      <!-- Searchable 8-Tool Gallery -->
+      <section id="tools" class="container tools-section">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">All tools</h2>
+            <p class="section-subtitle">Pick any tool to upload files, adjust options, and export cleanly.</p>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="tool-search" type="search" class="search-input" placeholder="Search tools (merge, Word, compress)..." aria-label="Search PDF tools">
+          </div>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Tool categories">
+          <button type="button" class="cat-tab is-active" data-cat="all" role="tab" aria-selected="true">All Tools (8)</button>
+          <button type="button" class="cat-tab" data-cat="organize" role="tab" aria-selected="false">Organize &amp; Edit</button>
+          <button type="button" class="cat-tab" data-cat="to-pdf" role="tab" aria-selected="false">Convert to PDF</button>
+          <button type="button" class="cat-tab" data-cat="from-pdf" role="tab" aria-selected="false">Convert from PDF</button>
+        </div>
+
+        <div id="tools-grid" class="tools-grid"></div>
+
+        <div id="no-tools-msg" class="empty-search" hidden>
+          No matching PDF tools found. Try “merge”, “compress”, “Word”, or “images”.
+        </div>
+      </section>
+
+      <!-- Popular with Students -->
+      <section class="popular-section" aria-labelledby="popular-heading">
+        <div class="container">
+          <h2 id="popular-heading" class="section-title">Popular with students</h2>
+          <p class="section-subtitle">Common workflows for notes, assignments, handouts, and presentations.</p>
+
+          <div class="popular-grid">
+            <article class="popular-card bg-lime">
+              <div>
+                <span class="tab-chip">Notes</span>
+                <h3>Bundle Lecture Notes</h3>
+                <p>Combine weekly slide PDFs and scanned pages into one clean exam review packet.</p>
+              </div>
+              <button type="button" class="popular-cta" data-open-tool="merge">Open Merge PDFs →</button>
+            </article>
+
+            <article class="popular-card bg-coral">
+              <div>
+                <span class="tab-chip">Assignments</span>
+                <h3>Prep Essays &amp; Reports</h3>
+                <p>Convert Word essays to PDF or compress oversized lab reports before portal deadlines.</p>
+              </div>
+              <button type="button" class="popular-cta" data-open-tool="word-to-pdf">Open Word to PDF →</button>
+            </article>
+
+            <article class="popular-card bg-cyan">
+              <div>
+                <span class="tab-chip">Handouts</span>
+                <h3>Mark Up Readings</h3>
+                <p>Reorder pages, rotate sideways scans, and stamp highlight banners or study notes.</p>
+              </div>
+              <button type="button" class="popular-cta" data-open-tool="edit">Open Edit PDFs →</button>
+            </article>
+
+            <article class="popular-card bg-amber">
+              <div>
+                <span class="tab-chip">Presentations</span>
+                <h3>Share Crisp Slides</h3>
+                <p>Turn presentation decks into printable PDF handouts or export slides to sharp PNGs.</p>
+              </div>
+              <button type="button" class="popular-cta" data-open-tool="slides-to-pdf">Open Slides to PDF →</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- About PrismPDF -->
+      <section id="about" class="about-section">
+        <div class="container">
+          <div class="about-card">
+            <div class="about-copy">
+              <span class="tab-chip bg-violet">ABOUT PRISMPDF</span>
+              <h2 class="section-title">Built to make student file prep effortless.</h2>
+              <p class="section-subtitle" style="margin:0; max-width:56ch; line-height:1.6;">
+                PrismPDF gives students one fast, cheerful workspace to merge lecture slides, organize handouts, compress large scans, and convert study files—without pop-up ads, paywalls, or misleading results.
+              </p>
+            </div>
+
+            <div class="about-pillars">
+              <div class="pillar-card bg-lime">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <div>
+                  <h3>Free for Everyday Study</h3>
+                  <p>No account walls or artificial page caps on class files.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card bg-cyan">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <div>
+                  <h3>Transparent File Handling</h3>
+                  <p>Local temporary workspace with 1-hour auto-expiry and instant delete.</p>
+                </div>
+              </div>
+
+              <div class="pillar-card bg-coral">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div>
+                  <h3>Zero Watermarks</h3>
+                  <p>Clean exports ready for Canvas, Blackboard, or campus printing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="brand-link">
+            <span class="brand-name">PrismPDF</span>
+            <span class="font-mono" style="font-size:12px; color:var(--ink-muted);">Student PDF Studio</span>
+          </div>
+          <nav aria-label="Footer" class="footer-links">
+            <button type="button" class="footer-link" data-info-modal="help">Help</button>
+            <button type="button" class="footer-link" data-info-modal="privacy">Privacy</button>
+            <button type="button" class="footer-link" data-info-modal="contact">Contact</button>
+          </nav>
+        </div>
+
+        <div class="credits-row">
+          <div class="credit-pill bg-lime anim-float-sticker">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span>Frontend developed by <strong>Sanjay M</strong></span>
+          </div>
+
+          <div class="credit-pill bg-cyan anim-float-sticker-rev">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="8" rx="2"></rect>
+              <rect x="2" y="13" width="20" height="8" rx="2"></rect>
+              <line x1="6" y1="7" x2="6.01" y2="7"></line>
+              <line x1="6" y1="17" x2="6.01" y2="17"></line>
+            </svg>
+            <span>Backend developed by <strong>Shafika Fathima S</strong></span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Tool / My Files / Info Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <span id="modal-badge" class="format-tag" hidden></span>
+          <h3 id="modal-title" class="modal-title">Tool</h3>
+          <p id="modal-desc" class="modal-desc"></p>
+        </div>
+        <button type="button" id="modal-close-btn" class="close-btn" aria-label="Close dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
