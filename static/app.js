@@ -393,17 +393,19 @@
 
         return `
         <button type="button" class="tool-card shadow-${tool.accent}" data-tool-id="${tool.id}">
-          <div>
+          <div class="tool-card-main">
             <div class="tool-card-top">
               <div class="tool-icon-box bg-${tool.accent}">${tool.icon}</div>
               <span class="format-tag">${escapeHtml(tool.formatTag)}</span>
             </div>
-            <h3 class="tool-card-title">${escapeHtml(tool.name)}</h3>
-            <p class="tool-card-desc">${escapeHtml(tool.desc)}</p>
+            <div class="tool-card-copy">
+              <h3 class="tool-card-title">${escapeHtml(tool.name)}</h3>
+              <p class="tool-card-desc">${escapeHtml(tool.desc)}</p>
+            </div>
           </div>
           <div class="tool-card-footer">
             <span class="tool-action-label">
-              Open tool
+              <span class="tool-action-text">Open tool</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
@@ -876,7 +878,7 @@
     container.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
         <span style="font-size:13px; color:var(--ink-muted);">Reorder, rotate, delete, or stamp study highlights onto pages (${state.editPages.length} kept).</span>
-        <input id="opt-edit-name" class="field-input" style="min-height:34px; padding:4px 10px; width:210px;" type="text" value="Edited_Study_Pack.pdf" aria-label="Edited output filename">
+        <input id="opt-edit-name" class="field-input" style="min-height:34px; padding:4px 10px; width:100%; max-width:240px;" type="text" value="Edited_Study_Pack.pdf" aria-label="Edited output filename">
       </div>
       <div class="edit-pages-grid">
         ${state.editPages
