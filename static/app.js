@@ -515,7 +515,7 @@
         "Built for students by the PrismPDF team.",
         `<div class="workbench-box">
           <p style="margin:0;"><strong>Frontend:</strong> Sanjay M</p>
-          <p style="margin:0;"><strong>Backend &amp; Document Engine:</strong> Shafika Fathima S</p>
+          <p style="margin:0;"><strong>Backend &amp; Planning:</strong> Shafika Fathima S</p>
           <p style="margin:0;">Need to enable Office conversions? Install LibreOffice headless (<code>soffice</code>) and <code>pdf2docx</code> on the server hosting <code>server.py</code>.</p>
         </div>`
       );
