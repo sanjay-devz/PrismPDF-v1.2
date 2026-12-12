@@ -174,9 +174,6 @@
       if (healthRes.ok && healthRes.data.ok) {
         state.backendOnline = true;
         state.capabilities = healthRes.data.capabilities || {};
-        $("engine-status-dot").classList.remove("offline");
-        $("engine-status-text").textContent =
-          "Local studio engine connected • Poppler, Ghostscript & Pillow ready";
       } else {
         setOfflineState();
       }
@@ -194,9 +191,6 @@
   function setOfflineState() {
     state.backendOnline = false;
     state.capabilities = {};
-    $("engine-status-dot").classList.add("offline");
-    $("engine-status-text").textContent =
-      "Static preview mode • Start python3 server.py for local PDF & image processing";
   }
 
   function updateFilesBadge() {
@@ -265,30 +259,6 @@
       showHeroStatus("Could not reach local PrismPDF server.", 100, true);
       return [];
     }
-  }
-
-  async function loadSample(kind) {
-    if (!state.backendOnline) {
-      showHeroStatus("Start python3 server.py to generate sample study files.", 100, true);
-      return;
-    }
-    showHeroStatus("Generating study sample…", 50, false);
-    const res = await apiJson("/api/sample", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind }),
-    });
-    if (!res.ok || !res.data.ok) {
-      showHeroStatus(res.data.error || "Could not create sample.", 100, true);
-      return;
-    }
-    state.files = [res.data.file, ...state.files];
-    showHeroStatus(`Added ${res.data.file.name}`, 100, false);
-    renderHeroQueue();
-    updateFilesBadge();
-    setTimeout(() => {
-      $("hero-upload-status").hidden = true;
-    }, 2000);
   }
 
   async function removeFile(fileId) {
@@ -469,7 +439,7 @@
             .join("")}
         </div>`
       : `<div class="empty-search">
-          No study files in your workspace yet. Upload files in the hero dropzone or load a sample to get started.
+          No study files in your workspace yet. Upload files in the dropzone to get started.
         </div>`;
 
     openModal("WORKSPACE", "My files", "Files auto-expire after 1 hour or can be deleted immediately.", body);
@@ -605,7 +575,7 @@
     const compatible = state.files.filter((f) => tool.accept.includes(f.ext));
     if (!compatible.length) {
       picker.innerHTML = `<div class="empty-search" style="padding:14px;">
-        No compatible <code>${escapeHtml(tool.accept.join(", "))}</code> files loaded yet. Click <strong>Upload</strong> above or load a sample from the homepage.
+        No compatible <code>${escapeHtml(tool.accept.join(", "))}</code> files loaded yet. Click <strong>Upload</strong> above to add files.
       </div>`;
       renderToolOptions(tool);
       return;
@@ -1204,11 +1174,6 @@
       for (const id of ids) {
         await removeFile(id);
       }
-    });
-
-    // Sample buttons
-    document.querySelectorAll("[data-sample]").forEach((btn) => {
-      btn.addEventListener("click", () => loadSample(btn.dataset.sample));
     });
 
     // Search & category filter
