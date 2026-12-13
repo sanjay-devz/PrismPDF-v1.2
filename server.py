@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import email.parser
 import email.policy
+import base64
 import json
 import mimetypes
 import os
@@ -34,8 +35,8 @@ MAX_UPLOAD_BYTES = 100 * 1024 * 1024  # 100 MB
 STORE = WorkspaceStore(WORKSPACE_DIR)
 
 
-def parse_multipart_files(content_type: str, body: bytes) -> list[tuple[str, bytes]]:
-    """Parse multipart/form-data file parts using Python stdlib email parser."""
+def parse_multipart_form(content_type: str, body: bytes) -> tuple[dict[str, str], list[tuple[str, bytes]]]:
+    """Parse multipart/form-data fields and files using the Python stdlib."""
     if not content_type or "multipart/form-data" not in content_type.lower():
         raise ProcessingError("Expected multipart/form-data upload.")
 
@@ -48,15 +49,26 @@ def parse_multipart_files(content_type: str, body: bytes) -> list[tuple[str, byt
         raise ProcessingError("Invalid multipart upload payload.")
 
     uploaded: list[tuple[str, bytes]] = []
+    fields: dict[str, str] = {}
     for part in msg.iter_parts():
         filename = part.get_filename()
         if not filename:
+            name = part.get_param("name", header="content-disposition")
+            value = part.get_payload(decode=True)
+            if name and value is not None:
+                fields[name] = value.decode("utf-8", errors="replace")
             continue
         payload = part.get_payload(decode=True)
         if payload is None:
             continue
         uploaded.append((filename, payload))
 
+    return fields, uploaded
+
+
+def parse_multipart_files(content_type: str, body: bytes) -> list[tuple[str, bytes]]:
+    """Compatibility helper for regular file uploads."""
+    _, uploaded = parse_multipart_form(content_type, body)
     if not uploaded:
         raise ProcessingError("No files were included in the upload request.")
     return uploaded
@@ -240,7 +252,19 @@ class PrismHandler(BaseHTTPRequestHandler):
         path = parsed.path
 
         try:
-            if path == "/api/files/upload":
+            is_edit_endpoint = path in {"/api/tools/edit/inspect", "/api/tools/edit/apply"}
+            is_multipart = "multipart/form-data" in self.headers.get("Content-Type", "").lower()
+            if is_edit_endpoint and is_multipart:
+                fields, files = parse_multipart_form(self.headers.get("Content-Type", ""), self._read_body())
+                if not files:
+                    raise ProcessingError("The PDF file was not included in this edit request.")
+                payload = json.loads(fields.get("payload", "{}"))
+                if not isinstance(payload, dict):
+                    raise ProcessingError("Invalid edit request payload.")
+                name, file_bytes = files[0]
+                transient = STORE.register_bytes(name, file_bytes, source_tool="edit-upload")
+                payload["fileId"] = transient.id
+            elif path == "/api/files/upload":
                 body = self._read_body()
                 ctype = self.headers.get("Content-Type", "")
                 items = parse_multipart_files(ctype, body)
@@ -251,7 +275,8 @@ class PrismHandler(BaseHTTPRequestHandler):
                 self._send_json(HTTPStatus.OK, {"ok": True, "files": records})
                 return
 
-            payload = self._read_json()
+            if not (is_edit_endpoint and is_multipart):
+                payload = self._read_json()
 
             if path == "/api/sample":
                 kind = str(payload.get("kind", "bio-pdf"))
@@ -299,6 +324,10 @@ class PrismHandler(BaseHTTPRequestHandler):
             if path == "/api/tools/edit/inspect":
                 file_id = str(payload.get("fileId") or "")
                 result = STORE.inspect_pdf_thumbnails(file_id)
+                for page in result.get("pages", []):
+                    preview = STORE.get_file(page.pop("previewFileId")).path
+                    page["previewData"] = base64.b64encode(Path(preview).read_bytes()).decode("ascii")
+                    page["previewMime"] = "image/jpeg"
                 self._send_json(HTTPStatus.OK, {"ok": True, **result})
                 return
 
@@ -307,7 +336,10 @@ class PrismHandler(BaseHTTPRequestHandler):
                 ops = payload.get("operations") or []
                 out_name = payload.get("outputName")
                 rec = STORE.apply_pdf_edits(file_id, list(ops), output_name=out_name)
-                self._send_json(HTTPStatus.OK, {"ok": True, "file": rec.to_public_dict()})
+                response = {"ok": True, "file": rec.to_public_dict()}
+                if is_multipart:
+                    response["fileData"] = base64.b64encode(Path(rec.path).read_bytes()).decode("ascii")
+                self._send_json(HTTPStatus.OK, response)
                 return
 
             if path == "/api/tools/word-to-pdf":

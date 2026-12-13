@@ -106,6 +106,7 @@
     backendOnline: false,
     capabilities: {},
     files: [],
+    fileBlobs: new Map(),
     currentCategory: "all",
     searchQuery: "",
     activeToolId: null,
@@ -230,6 +231,7 @@
           localOnly: true,
         };
       });
+      localItems.forEach((item, idx) => state.fileBlobs.set(item.id, files[idx]));
       state.files = [...localItems, ...state.files];
       renderHeroQueue();
       updateFilesBadge();
@@ -247,6 +249,7 @@
         return [];
       }
       const added = res.data.files || [];
+      added.forEach((item, idx) => state.fileBlobs.set(item.id, files[idx]));
       state.files = [...added, ...state.files];
       showHeroStatus(`Uploaded ${added.length} file${added.length > 1 ? "s" : ""} ready`, 100, false);
       renderHeroQueue();
@@ -262,6 +265,7 @@
   }
 
   async function removeFile(fileId) {
+    state.fileBlobs.delete(fileId);
     if (state.backendOnline && !String(fileId).startsWith("local_")) {
       await fetch(`/api/files/${encodeURIComponent(fileId)}`, { method: "DELETE" }).catch(() => {});
     }
@@ -815,11 +819,17 @@
   }
 
   async function loadEditPreviews(fileId) {
-    const res = await apiJson("/api/tools/edit/inspect", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fileId }),
-    });
+    const sourceFile = state.fileBlobs.get(fileId);
+    let request;
+    if (sourceFile) {
+      const form = new FormData();
+      form.append("file", sourceFile, sourceFile.name);
+      form.append("payload", JSON.stringify({}));
+      request = { method: "POST", body: form };
+    } else {
+      request = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fileId }) };
+    }
+    const res = await apiJson("/api/tools/edit/inspect", request);
     if (state.activeToolId !== "edit" || state.selectedToolFileIds[0] !== fileId) return;
 
     const container = $("tool-options-inner");
@@ -831,7 +841,7 @@
     state.editInspectFileId = fileId;
     state.editPages = (res.data.pages || []).map((p) => ({
       sourcePage: p.pageNumber,
-      previewUrl: p.previewUrl,
+      previewUrl: p.previewData ? `data:${p.previewMime || "image/jpeg"};base64,${p.previewData}` : p.previewUrl,
       rotateDeg: 0,
       highlightText: "",
       noteText: "",
@@ -1016,11 +1026,21 @@
         };
       }
 
-      const res = await apiJson(endpoint, {
+      let request = {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
-      });
+      };
+      if (tool.id === "edit") {
+        const sourceFile = state.fileBlobs.get(state.selectedToolFileIds[0]);
+        if (sourceFile) {
+          const form = new FormData();
+          form.append("file", sourceFile, sourceFile.name);
+          form.append("payload", JSON.stringify(body));
+          request = { method: "POST", body: form };
+        }
+      }
+      const res = await apiJson(endpoint, request);
 
       if (res.status === 501 || res.data.status === "integration_required") {
         prog.textContent = "Integration required";
@@ -1046,6 +1066,17 @@
 
       prog.textContent = "Done!";
       await refreshHealthAndFiles();
+
+      let outputDownloadUrl = res.data.file?.downloadUrl;
+      let outputPreviewUrl = res.data.file?.previewUrl;
+      if (tool.id === "edit" && res.data.fileData) {
+        const binary = atob(res.data.fileData);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        const outputUrl = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+        outputDownloadUrl = outputUrl;
+        outputPreviewUrl = outputUrl;
+      }
 
       // Render tailored success output
       if (tool.id === "pdf-to-images") {
@@ -1103,8 +1134,8 @@
          <p style="margin:0;">${escapeHtml(fileMetaSummary(out))}</p>
          ${previewTxt}
          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-           <a href="${escapeHtml(out.downloadUrl)}" class="btn-comic btn-lime btn-sm">Download ${escapeHtml(out.name)}</a>
-           ${out.ext === ".pdf" ? `<a href="${escapeHtml(out.previewUrl)}" target="_blank" rel="noopener" class="btn-comic btn-sm">Open Preview</a>` : ""}
+           <a href="${escapeHtml(outputDownloadUrl || out.downloadUrl)}" ${tool.id === "edit" ? `download="${escapeHtml(out.name)}"` : ""} class="btn-comic btn-lime btn-sm">Download ${escapeHtml(out.name)}</a>
+           ${out.ext === ".pdf" ? `<a href="${escapeHtml(outputPreviewUrl || out.previewUrl)}" target="_blank" rel="noopener" class="btn-comic btn-sm">Open Preview</a>` : ""}
          </div>`
       );
     } catch (err) {

@@ -432,8 +432,8 @@ class WorkspaceStore:
         pages_out: list[dict[str, Any]] = []
         with fitz.open(src.path) as pdf:
             for idx in range(max_preview_pages):
-                pix = pdf[idx].get_pixmap(matrix=fitz.Matrix(0.65, 0.65), alpha=False)
-                rec = self.register_bytes(f"{Path(src.name).stem}_preview_p{idx+1}.png", pix.tobytes("png"), source_tool="edit-preview")
+                pix = pdf[idx].get_pixmap(matrix=fitz.Matrix(0.4, 0.4), alpha=False)
+                rec = self.register_bytes(f"{Path(src.name).stem}_preview_p{idx+1}.jpg", pix.tobytes("jpeg", jpg_quality=60), source_tool="edit-preview")
                 pages_out.append({"pageNumber": idx+1, "previewFileId": rec.id, "previewUrl": f"/api/files/{rec.id}/download?inline=1", "width": rec.width, "height": rec.height})
 
         return {
