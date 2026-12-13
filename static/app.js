@@ -463,8 +463,8 @@
         "Quick guide for managing and converting coursework.",
         `<div class="workbench-box">
           <p style="margin:0;"><strong>1. Add files:</strong> Drop files into the hero upload box or click <em>Choose files</em> inside any tool.</p>
-          <p style="margin:0;"><strong>2. Ready tools:</strong> Merge PDFs, Edit PDFs, Compress PDFs, Images to PDF, and PDF to images run locally via Poppler, Ghostscript, and Pillow.</p>
-          <p style="margin:0;"><strong>3. Office connectors:</strong> Word to PDF, Slides to PDF, and formatted PDF to Word (.docx) clearly indicate if LibreOffice or <code>pdf2docx</code> is required on the host.</p>
+          <p style="margin:0;"><strong>2. Ready tools:</strong> PDF merge, edit, compression, image conversion, and rendering use Python PDF libraries and Pillow.</p>
+          <p style="margin:0;"><strong>3. Office conversion:</strong> DOCX and PPTX conversions work with the serverless Python dependencies. Legacy DOC/PPT files need LibreOffice.</p>
         </div>`
       );
     } else if (kind === "privacy") {
@@ -486,7 +486,7 @@
         `<div class="workbench-box">
           <p style="margin:0;"><strong>Frontend:</strong> Sanjay M</p>
           <p style="margin:0;"><strong>Backend &amp; Planning:</strong> Shafika Fathima S</p>
-          <p style="margin:0;">Need to enable Office conversions? Install LibreOffice headless (<code>soffice</code>) and <code>pdf2docx</code> on the server hosting <code>server.py</code>.</p>
+          <p style="margin:0;">DOCX and PPTX conversion is supported on Vercel. Legacy DOC/PPT conversion needs LibreOffice headless on a non-serverless host.</p>
         </div>`
       );
     }
@@ -807,7 +807,7 @@
         <div class="field-group">
           <label class="field-label" for="opt-p2w-mode">Output format</label>
           <select id="opt-p2w-mode" class="field-select">
-            <option value="docx">Formatted Word Document (.docx — requires pdf2docx integration)</option>
+            <option value="docx">Word Document (.docx)</option>
             ${canText ? `<option value="txt">Extract Editable Plain Text (.txt — runs immediately via pdftotext)</option>` : ""}
           </select>
         </div>`;

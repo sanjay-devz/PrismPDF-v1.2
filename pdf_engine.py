@@ -1,19 +1,11 @@
-"""PrismPDF document inspection and processing engine.
-
-Implements real local PDF and image operations via Poppler (pdfinfo, pdfunite,
-pdftoppm, pdftotext), Ghostscript (gs), and Pillow (PIL), while reporting clear
-integration points for Office/DOCX converters when optional system packages are
-not configured.
-"""
+"""PrismPDF document processing using deployable Python libraries."""
 
 from __future__ import annotations
 
-import importlib.util
 import io
 import os
 import re
 import shutil
-import subprocess
 import time
 import uuid
 import zipfile
@@ -22,6 +14,12 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
+import pymupdf as fitz  # bundled PDF rendering and editing, no OS binaries needed.
+from pypdf import PdfWriter
+from docx import Document
+from pptx import Presentation
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfgen import canvas
 
 
 WORKSPACE_TTL_SECONDS = 3600  # 1 hour automatic cleanup
@@ -38,13 +36,6 @@ ALLOWED_EXTENSIONS = {
     ".pptx",
     ".txt",
 }
-
-PRESET_TO_GS = {
-    "screen": "/screen",
-    "ebook": "/ebook",
-    "printer": "/printer",
-}
-
 
 class ProcessingError(Exception):
     """Raised when a document operation fails validation or execution."""
@@ -117,85 +108,27 @@ def guess_mime(ext: str) -> str:
 
 
 def detect_capabilities() -> dict[str, dict[str, Any]]:
-    """Inspect runtime binaries and Python packages to report real tool readiness."""
-    has_pdfunite = shutil.which("pdfunite") is not None
-    has_gs = shutil.which("gs") is not None
-    has_pdftoppm = shutil.which("pdftoppm") is not None
-    has_pdfinfo = shutil.which("pdfinfo") is not None
-    has_pdftotext = shutil.which("pdftotext") is not None
-    has_soffice = (shutil.which("soffice") or shutil.which("libreoffice")) is not None
-    has_pdf2docx = importlib.util.find_spec("pdf2docx") is not None
-
+    """Report tools backed by wheels installed with requirements.txt."""
     return {
-        "merge": {
-            "ready": has_pdfunite,
-            "engine": "Poppler pdfunite" if has_pdfunite else None,
-        },
-        "edit": {
-            "ready": has_gs and has_pdftoppm and has_pdfunite,
-            "engine": "Poppler + Ghostscript + Pillow"
-            if (has_gs and has_pdftoppm and has_pdfunite)
-            else None,
-        },
-        "compress": {
-            "ready": has_gs,
-            "engine": "Ghostscript pdfwrite" if has_gs else None,
-        },
-        "images-to-pdf": {
-            "ready": True,
-            "engine": "Pillow (PIL)",
-        },
-        "pdf-to-images": {
-            "ready": has_pdftoppm,
-            "engine": "Poppler pdftoppm" if has_pdftoppm else None,
-        },
-        "word-to-pdf": {
-            "ready": has_soffice,
-            "engine": "LibreOffice Headless (soffice)" if has_soffice else None,
-            "integrationPoint": "POST /api/tools/word-to-pdf -> pdf_engine.convert_office_to_pdf()",
-            "missingDependency": None if has_soffice else "LibreOffice headless (soffice)",
-            "installHint": "Install LibreOffice (e.g. apt install libreoffice) to enable .doc/.docx to PDF conversion.",
-        },
-        "slides-to-pdf": {
-            "ready": has_soffice,
-            "engine": "LibreOffice Headless (soffice)" if has_soffice else None,
-            "integrationPoint": "POST /api/tools/slides-to-pdf -> pdf_engine.convert_office_to_pdf()",
-            "missingDependency": None if has_soffice else "LibreOffice headless (soffice)",
-            "installHint": "Install LibreOffice (e.g. apt install libreoffice) to enable .ppt/.pptx to PDF conversion.",
-        },
-        "pdf-to-word": {
-            "ready": has_pdf2docx or has_soffice,
-            "textFallbackReady": has_pdftotext,
-            "engine": "pdf2docx / LibreOffice" if (has_pdf2docx or has_soffice) else None,
-            "integrationPoint": "POST /api/tools/pdf-to-word -> pdf_engine.convert_pdf_to_word()",
-            "missingDependency": None
-            if (has_pdf2docx or has_soffice)
-            else "pdf2docx or LibreOffice (soffice)",
-            "installHint": "Install pdf2docx (pip install pdf2docx) for formatted .docx export, or use the built-in plain-text extractor.",
-        },
-        "inspect": {
-            "ready": has_pdfinfo,
-        },
+        "merge": {"ready": True, "engine": "pypdf"},
+        "edit": {"ready": True, "engine": "PyMuPDF + pypdf"},
+        "compress": {"ready": True, "engine": "PyMuPDF"},
+        "images-to-pdf": {"ready": True, "engine": "Pillow"},
+        "pdf-to-images": {"ready": True, "engine": "PyMuPDF"},
+        "word-to-pdf": {"ready": True, "engine": "python-docx + ReportLab"},
+        "slides-to-pdf": {"ready": True, "engine": "python-pptx + ReportLab"},
+        "pdf-to-word": {"ready": True, "textFallbackReady": True, "engine": "PyMuPDF + python-docx"},
+        "inspect": {"ready": True},
     }
 
 
 def inspect_pdf_pages(pdf_path: Path) -> int | None:
-    """Return page count for a PDF using pdfinfo, or None if unavailable/invalid."""
-    if not shutil.which("pdfinfo"):
-        return None
+    """Return page count using bundled PyMuPDF."""
     try:
-        out = subprocess.check_output(
-            ["pdfinfo", str(pdf_path)],
-            stderr=subprocess.STDOUT,
-            text=True,
-            timeout=15,
-        )
-        for line in out.splitlines():
-            if line.startswith("Pages:"):
-                return int(line.split(":", 1)[1].strip())
-    except (subprocess.SubprocessError, ValueError):
+        with fitz.open(pdf_path) as doc:
+            return doc.page_count
+    except Exception:
         return None
-    return None
 
 
 def inspect_image_size(image_path: Path) -> tuple[int, int] | None:
@@ -329,28 +262,9 @@ class WorkspaceStore:
         self.files[file_id] = record
         return record
 
-    def _run(self, cmd: list[str], error_prefix: str) -> str:
-        try:
-            proc = subprocess.run(
-                cmd,
-                check=True,
-                capture_output=True,
-                text=True,
-                timeout=60,
-            )
-            return proc.stdout
-        except subprocess.CalledProcessError as exc:
-            detail = (exc.stderr or exc.stdout or "").strip()
-            raise ProcessingError(f"{error_prefix}: {detail or 'command failed'}") from exc
-        except subprocess.TimeoutExpired as exc:
-            raise ProcessingError(f"{error_prefix}: processing timed out.") from exc
-
     def merge_pdfs(self, file_ids: list[str], output_name: str = "Merged_Study_Pack.pdf") -> WorkspaceFile:
         if len(file_ids) < 2:
             raise ProcessingError("Select at least 2 PDF files to merge.")
-        if not shutil.which("pdfunite"):
-            raise ProcessingError("pdfunite is not installed on this server.")
-
         sources = [self.get_file(fid) for fid in file_ids]
         for src in sources:
             if src.ext != ".pdf":
@@ -360,46 +274,23 @@ class WorkspaceStore:
         if not out_name.lower().endswith(".pdf"):
             out_name += ".pdf"
 
-        out_id = uuid.uuid4().hex[:12]
-        out_path = self.root / f"{out_id}_{out_name}"
-        self._run(
-            ["pdfunite", *[src.path for src in sources], str(out_path)],
-            "Could not merge PDFs",
-        )
-        data = out_path.read_bytes()
-        out_path.unlink(missing_ok=True)
-        return self.register_bytes(out_name, data, source_tool="merge")
+        writer = PdfWriter()
+        for src in sources:
+            writer.append(src.path)
+        buf = io.BytesIO()
+        writer.write(buf)
+        return self.register_bytes(out_name, buf.getvalue(), source_tool="merge")
 
     def compress_pdf(self, file_id: str, preset: str = "ebook") -> dict[str, Any]:
-        if not shutil.which("gs"):
-            raise ProcessingError("Ghostscript (gs) is not installed on this server.")
         src = self.get_file(file_id)
         if src.ext != ".pdf":
             raise ProcessingError(f"'{src.name}' is not a PDF file.")
 
-        gs_setting = PRESET_TO_GS.get(preset, "/ebook")
         stem = Path(src.name).stem
         out_name = sanitize_filename(f"{stem}_compressed.pdf")
-        temp_out = self.root / f"tmp_{uuid.uuid4().hex[:8]}_{out_name}"
-
-        try:
-            self._run(
-                [
-                    "gs",
-                    "-sDEVICE=pdfwrite",
-                    "-dCompatibilityLevel=1.4",
-                    f"-dPDFSETTINGS={gs_setting}",
-                    "-dNOPAUSE",
-                    "-dQUIET",
-                    "-dBATCH",
-                    f"-sOutputFile={temp_out}",
-                    src.path,
-                ],
-                "Could not compress PDF",
-            )
-            compressed_bytes = temp_out.read_bytes()
-        finally:
-            temp_out.unlink(missing_ok=True)
+        doc = fitz.open(src.path)
+        compressed_bytes = doc.tobytes(garbage=4, deflate=True, clean=True)
+        doc.close()
 
         out_record = self.register_bytes(out_name, compressed_bytes, source_tool="compress")
         saved_bytes = src.size - out_record.size
@@ -485,8 +376,6 @@ class WorkspaceStore:
         dpi: int = 150,
         pages_spec: str = "all",
     ) -> dict[str, Any]:
-        if not shutil.which("pdftoppm"):
-            raise ProcessingError("pdftoppm is not installed on this server.")
         src = self.get_file(file_id)
         if src.ext != ".pdf":
             raise ProcessingError(f"'{src.name}' is not a PDF file.")
@@ -503,38 +392,12 @@ class WorkspaceStore:
 
         try:
             stem = Path(src.name).stem
-            for page_num in selected_pages:
-                prefix = temp_dir / f"{stem}_page"
-                flag = "-jpeg" if img_fmt == "jpeg" else "-png"
-                self._run(
-                    [
-                        "pdftoppm",
-                        flag,
-                        "-r",
-                        str(dpi_clamped),
-                        "-f",
-                        str(page_num),
-                        "-l",
-                        str(page_num),
-                        src.path,
-                        str(prefix),
-                    ],
-                    f"Could not render page {page_num}",
-                )
-                generated = sorted(temp_dir.glob(f"{stem}_page*{ext}"))
-                if not generated:
-                    generated = sorted(temp_dir.glob(f"{stem}_page*.jpg")) + sorted(
-                        temp_dir.glob(f"{stem}_page*.png")
-                    )
-                for gpath in generated:
+            with fitz.open(src.path) as pdf:
+                for page_num in selected_pages:
+                    pix = pdf[page_num - 1].get_pixmap(matrix=fitz.Matrix(dpi_clamped / 72, dpi_clamped / 72), alpha=False)
+                    image_data = pix.tobytes(img_fmt)
                     page_name = sanitize_filename(f"{stem}_page_{page_num}{ext}")
-                    rec = self.register_bytes(
-                        page_name,
-                        gpath.read_bytes(),
-                        source_tool="pdf-to-images",
-                    )
-                    image_records.append(rec)
-                    gpath.unlink(missing_ok=True)
+                    image_records.append(self.register_bytes(page_name, image_data, source_tool="pdf-to-images"))
 
             zip_buf = io.BytesIO()
             with zipfile.ZipFile(zip_buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
@@ -560,53 +423,18 @@ class WorkspaceStore:
         }
 
     def inspect_pdf_thumbnails(self, file_id: str) -> dict[str, Any]:
-        if not shutil.which("pdftoppm"):
-            raise ProcessingError("pdftoppm is not installed on this server.")
         src = self.get_file(file_id)
         if src.ext != ".pdf":
             raise ProcessingError(f"'{src.name}' is not a PDF file.")
 
         total_pages = src.pages or inspect_pdf_pages(Path(src.path)) or 1
         max_preview_pages = min(total_pages, 30)
-        temp_dir = self.root / f"tmp_thumb_{uuid.uuid4().hex[:8]}"
-        temp_dir.mkdir(parents=True, exist_ok=True)
-
         pages_out: list[dict[str, Any]] = []
-        try:
-            prefix = temp_dir / "thumb"
-            self._run(
-                [
-                    "pdftoppm",
-                    "-png",
-                    "-r",
-                    "85",
-                    "-f",
-                    "1",
-                    "-l",
-                    str(max_preview_pages),
-                    src.path,
-                    str(prefix),
-                ],
-                "Could not render PDF page previews",
-            )
-            generated = sorted(temp_dir.glob("thumb-*.png"))
-            for idx, img_path in enumerate(generated, start=1):
-                rec = self.register_bytes(
-                    f"{Path(src.name).stem}_preview_p{idx}.png",
-                    img_path.read_bytes(),
-                    source_tool="edit-preview",
-                )
-                pages_out.append(
-                    {
-                        "pageNumber": idx,
-                        "previewFileId": rec.id,
-                        "previewUrl": f"/api/files/{rec.id}/download?inline=1",
-                        "width": rec.width,
-                        "height": rec.height,
-                    }
-                )
-        finally:
-            shutil.rmtree(temp_dir, ignore_errors=True)
+        with fitz.open(src.path) as pdf:
+            for idx in range(max_preview_pages):
+                pix = pdf[idx].get_pixmap(matrix=fitz.Matrix(0.65, 0.65), alpha=False)
+                rec = self.register_bytes(f"{Path(src.name).stem}_preview_p{idx+1}.png", pix.tobytes("png"), source_tool="edit-preview")
+                pages_out.append({"pageNumber": idx+1, "previewFileId": rec.id, "previewUrl": f"/api/files/{rec.id}/download?inline=1", "width": rec.width, "height": rec.height})
 
         return {
             "file": src.to_public_dict(),
@@ -622,8 +450,6 @@ class WorkspaceStore:
         output_name: str | None = None,
     ) -> WorkspaceFile:
         """Apply real page reorder, deletion, rotation, and note/highlight overlays."""
-        if not shutil.which("gs") or not shutil.which("pdfunite") or not shutil.which("pdftoppm"):
-            raise ProcessingError("Poppler and Ghostscript are required for Edit PDFs.")
         src = self.get_file(file_id)
         if src.ext != ".pdf":
             raise ProcessingError(f"'{src.name}' is not a PDF file.")
@@ -631,94 +457,21 @@ class WorkspaceStore:
             raise ProcessingError("Keep at least 1 page before exporting your edited PDF.")
 
         total_pages = src.pages or inspect_pdf_pages(Path(src.path)) or 1
-        temp_dir = self.root / f"tmp_edit_{uuid.uuid4().hex[:8]}"
-        temp_dir.mkdir(parents=True, exist_ok=True)
-        single_page_pdfs: list[Path] = []
-
-        try:
-            for idx, op in enumerate(operations, start=1):
+        with fitz.open(src.path) as source, fitz.open() as output:
+            for op in operations:
                 src_page = int(op.get("sourcePage", 0))
                 if src_page < 1 or src_page > total_pages:
                     raise ProcessingError(f"Invalid source page {src_page}.")
                 rotate = int(op.get("rotateDeg", 0)) % 360
                 highlight = (op.get("highlightText") or "").strip()
                 note = (op.get("noteText") or "").strip()
-                page_pdf = temp_dir / f"part_{idx:03d}.pdf"
-
-                if rotate == 0 and not highlight and not note:
-                    self._run(
-                        [
-                            "gs",
-                            "-sDEVICE=pdfwrite",
-                            "-dNOPAUSE",
-                            "-dQUIET",
-                            "-dBATCH",
-                            f"-dFirstPage={src_page}",
-                            f"-dLastPage={src_page}",
-                            f"-sOutputFile={page_pdf}",
-                            src.path,
-                        ],
-                        f"Could not extract page {src_page}",
-                    )
-                else:
-                    # Render page at high clarity, apply rotation & study highlight/note, save as PDF
-                    prefix = temp_dir / f"render_{idx:03d}"
-                    self._run(
-                        [
-                            "pdftoppm",
-                            "-png",
-                            "-r",
-                            "150",
-                            "-f",
-                            str(src_page),
-                            "-l",
-                            str(src_page),
-                            src.path,
-                            str(prefix),
-                        ],
-                        f"Could not render page {src_page}",
-                    )
-                    rendered = sorted(temp_dir.glob(f"render_{idx:03d}*.png"))
-                    if not rendered:
-                        raise ProcessingError(f"Failed to render page {src_page}.")
-                    with Image.open(rendered[0]) as img:
-                        work = img.convert("RGB")
-                        if rotate:
-                            work = work.rotate(-rotate, expand=True)
-                        if highlight or note:
-                            draw = ImageDraw.Draw(work, "RGBA")
-                            font = ImageFont.load_default()
-                            if highlight:
-                                bar_h = 54
-                                draw.rectangle(
-                                    [36, 32, work.width - 36, 32 + bar_h],
-                                    fill=(163, 230, 53, 225),
-                                    outline=(11, 13, 31, 255),
-                                    width=3,
-                                )
-                                draw.text(
-                                    (52, 50),
-                                    f"HIGHLIGHT: {highlight[:95]}",
-                                    fill=(11, 13, 31, 255),
-                                    font=font,
-                                )
-                            if note:
-                                box_y = work.height - 96
-                                draw.rectangle(
-                                    [36, box_y, work.width - 36, work.height - 32],
-                                    fill=(251, 191, 36, 235),
-                                    outline=(11, 13, 31, 255),
-                                    width=3,
-                                )
-                                draw.text(
-                                    (52, box_y + 22),
-                                    f"STUDY NOTE: {note[:105]}",
-                                    fill=(11, 13, 31, 255),
-                                    font=font,
-                                )
-                        work.save(page_pdf, "PDF", resolution=150.0)
-
-                single_page_pdfs.append(page_pdf)
+                output.insert_pdf(source, from_page=src_page-1, to_page=src_page-1)
+                page = output[-1]
+                page.set_rotation((page.rotation + rotate) % 360)
+                if highlight:
+                    page.insert_text((36, 48), f"HIGHLIGHT: {highlight[:95]}", fontsize=10, color=(0.15, 0.25, 0.05))
+                if note:
+                    page.insert_text((36, page.rect.height-28), f"STUDY NOTE: {note[:105]}", fontsize=10, color=(0.4, 0.25, 0.0))
 
             out_name = sanitize_filename(
                 output_name or f"{Path(src.name).stem}_edited.pdf"
@@ -726,19 +479,7 @@ class WorkspaceStore:
             if not out_name.lower().endswith(".pdf"):
                 out_name += ".pdf"
 
-            if len(single_page_pdfs) == 1:
-                result_bytes = single_page_pdfs[0].read_bytes()
-            else:
-                merged_out = temp_dir / "edited_merged.pdf"
-                self._run(
-                    ["pdfunite", *[str(p) for p in single_page_pdfs], str(merged_out)],
-                    "Could not assemble edited PDF",
-                )
-                result_bytes = merged_out.read_bytes()
-
-            return self.register_bytes(out_name, result_bytes, source_tool="edit")
-        finally:
-            shutil.rmtree(temp_dir, ignore_errors=True)
+            return self.register_bytes(out_name, output.tobytes(garbage=4, deflate=True), source_tool="edit")
 
     def convert_office_to_pdf(self, file_id: str, tool_key: str) -> WorkspaceFile:
         """Convert .doc/.docx or .ppt/.pptx to PDF via LibreOffice headless when configured."""
@@ -748,42 +489,31 @@ class WorkspaceStore:
             joined = ", ".join(sorted(expected))
             raise ProcessingError(f"Expected {joined} file, got '{src.name}'.")
 
-        soffice = shutil.which("soffice") or shutil.which("libreoffice")
-        if not soffice:
-            label = "Word to PDF" if tool_key == "word-to-pdf" else "Slides to PDF"
-            raise IntegrationRequiredError(
-                tool=tool_key,
-                message=(
-                    f"{label} UI is ready and validated '{src.name}', but full document "
-                    "rendering requires LibreOffice headless (soffice), which is not configured in this environment."
-                ),
-                missing_dependency="LibreOffice headless (soffice)",
-                integration_point=f"POST /api/tools/{tool_key} -> pdf_engine.convert_office_to_pdf()",
-                install_hint="Install LibreOffice on the server (`sudo apt install libreoffice`) and restart server.py to enable automatic conversion.",
-            )
-
-        temp_dir = self.root / f"tmp_office_{uuid.uuid4().hex[:8]}"
-        temp_dir.mkdir(parents=True, exist_ok=True)
+        paragraphs: list[str] = []
+        if src.ext not in {".docx", ".pptx"}:
+            raise IntegrationRequiredError(tool_key, "Legacy .doc/.ppt conversion requires LibreOffice; save the file as .docx/.pptx and retry.", "LibreOffice for legacy Office formats", f"POST /api/tools/{tool_key}", "Upload a .docx or .pptx file for serverless conversion.")
         try:
-            self._run(
-                [
-                    soffice,
-                    "--headless",
-                    "--convert-to",
-                    "pdf",
-                    "--outdir",
-                    str(temp_dir),
-                    src.path,
-                ],
-                "Office conversion failed",
-            )
-            out_pdfs = list(temp_dir.glob("*.pdf"))
-            if not out_pdfs:
-                raise ProcessingError("LibreOffice did not produce a PDF file.")
-            out_name = sanitize_filename(f"{Path(src.name).stem}.pdf")
-            return self.register_bytes(out_name, out_pdfs[0].read_bytes(), source_tool=tool_key)
-        finally:
-            shutil.rmtree(temp_dir, ignore_errors=True)
+            if src.ext == ".docx":
+                paragraphs = [p.text for p in Document(src.path).paragraphs if p.text.strip()]
+            else:
+                deck = Presentation(src.path)
+                for n, slide in enumerate(deck.slides, start=1):
+                    paragraphs.append(f"Slide {n}")
+                    paragraphs.extend(shape.text for shape in slide.shapes if getattr(shape, "has_text_frame", False) and shape.text.strip())
+        except Exception as exc:
+            raise ProcessingError(f"Could not read '{src.name}'. Upload a valid {src.ext} document.") from exc
+        out = io.BytesIO()
+        pdf = canvas.Canvas(out, pagesize=A4)
+        width, height = A4
+        y = height - 48
+        for text in paragraphs or ["No readable text found in this document."]:
+            for line in (text[i:i+95] for i in range(0, max(1, len(text)), 95)):
+                if y < 48:
+                    pdf.showPage(); y = height - 48
+                pdf.drawString(42, y, line)
+                y -= 15
+        pdf.save()
+        return self.register_bytes(sanitize_filename(f"{Path(src.name).stem}.pdf"), out.getvalue(), source_tool=tool_key)
 
     def convert_pdf_to_word(self, file_id: str, mode: str = "docx") -> dict[str, Any]:
         """Convert PDF to .docx when pdf2docx/LibreOffice is configured, or extract plain text."""
@@ -791,13 +521,9 @@ class WorkspaceStore:
         if src.ext != ".pdf":
             raise ProcessingError(f"'{src.name}' is not a PDF file.")
 
+        with fitz.open(src.path) as pdf:
+            text = "\n\n".join(page.get_text() for page in pdf)
         if mode == "txt":
-            if not shutil.which("pdftotext"):
-                raise ProcessingError("pdftotext is not installed on this server.")
-            text = self._run(
-                ["pdftotext", "-layout", src.path, "-"],
-                "Could not extract text from PDF",
-            )
             out_name = sanitize_filename(f"{Path(src.name).stem}_extracted.txt")
             rec = self.register_bytes(
                 out_name,
@@ -806,32 +532,13 @@ class WorkspaceStore:
             )
             return {"file": rec.to_public_dict(), "previewText": text[:1500]}
 
-        if importlib.util.find_spec("pdf2docx"):
-            from pdf2docx import Converter  # type: ignore
-
-            out_name = sanitize_filename(f"{Path(src.name).stem}.docx")
-            temp_out = self.root / f"tmp_docx_{uuid.uuid4().hex[:8]}.docx"
-            try:
-                cv = Converter(src.path)
-                cv.convert(str(temp_out))
-                cv.close()
-                rec = self.register_bytes(
-                    out_name, temp_out.read_bytes(), source_tool="pdf-to-word"
-                )
-                return {"file": rec.to_public_dict()}
-            finally:
-                temp_out.unlink(missing_ok=True)
-
-        raise IntegrationRequiredError(
-            tool="pdf-to-word",
-            message=(
-                f"PDF to Word validated '{src.name}', but formatted .docx reconstruction "
-                "requires the `pdf2docx` library, which is not installed in this environment."
-            ),
-            missing_dependency="pdf2docx (Python package)",
-            integration_point="POST /api/tools/pdf-to-word -> pdf_engine.convert_pdf_to_word()",
-            install_hint="Install pdf2docx (`pip install pdf2docx`) to enable .docx export, or use the Plain Text (.txt) extraction option below.",
-        )
+        document = Document()
+        for paragraph in text.splitlines():
+            document.add_paragraph(paragraph)
+        buf = io.BytesIO()
+        document.save(buf)
+        rec = self.register_bytes(sanitize_filename(f"{Path(src.name).stem}.docx"), buf.getvalue(), source_tool="pdf-to-word")
+        return {"file": rec.to_public_dict()}
 
     def create_sample_file(self, kind: str) -> WorkspaceFile:
         """Generate real, usable study sample files for instant testing."""
